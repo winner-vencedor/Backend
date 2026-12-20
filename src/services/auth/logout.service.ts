@@ -1,10 +1,9 @@
-import type {FastifyRequest,FastifyReply} from "fastify"
-import {hasToken} from "../../utils/hash-token.ts"
-import {RefreshTokenRepository} from "../../repository/auth/refresh-token.repository.ts"
+import { hasToken } from "../../utils/hash-token.ts"
+import type { RefreshTokenRepositoryInterface } from "./ports/refresh-token.repository.ts"
 
 export class UserLogoutService{
-    private readonly refreshTokenRepository:RefreshTokenRepository
-constructor(refreshTokenRepository:RefreshTokenRepository){
+    private readonly refreshTokenRepository:RefreshTokenRepositoryInterface
+constructor(refreshTokenRepository:RefreshTokenRepositoryInterface){
     this.refreshTokenRepository=refreshTokenRepository
 }
 

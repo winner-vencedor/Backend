@@ -62,4 +62,4 @@ export function createAuthControllers(server: FastifyInstance) {
       new ResetPasswordService(passwordReset),
     ),
   }
-}
+} 

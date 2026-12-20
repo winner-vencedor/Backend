@@ -1,4 +1,4 @@
-import type {Mailer,MailMessage} from "../../services/auth/ports/mailer.interface.ts"
+import type {Mailer,MailMessage} from "../../services/auth/ports/mailer.repository.ts"
 import nodemailer from "nodemailer"
 import {env} from "../../config/env.ts"
 

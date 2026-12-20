@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import type { ForgotPasswordInterface, body } from "../../services/auth/ports/forgotPassword.interface.ts";
+import type { ForgotPasswordInterface, body } from "../../services/auth/ports/forgotPassword.repository.ts";
 
 export class ForgotPassword {
     private readonly forgotPassword:ForgotPasswordInterface

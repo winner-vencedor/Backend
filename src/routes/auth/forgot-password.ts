@@ -12,16 +12,19 @@ export const forgotPassword: FastifyPluginAsyncZod<ForgotPasswordRouteOptions> =
       "/forgot-password",
       {
         schema: {
+          tags:['auth'],
+          summary:'Use this when you forgot your password',
+          description:'This route is used for recovery your password',
           body: z.object({
             email: z.string().email(),
           }),
           response: {
             200: z.object({
               message: z.string(),
-            }),
+            }).describe("Sucess Email sended"),
             404: z.object({
               message: z.string(),
-            }),
+            }).describe("UNAUTHORIZED"),
           },
         },
       },

@@ -11,26 +11,22 @@ import { fastifySwaggerUi } from "@fastify/swagger-ui";
 import cors from "@fastify/cors";
 import jwt from "./plugins/jwt.ts";
 import fastifyHelmet from "@fastify/helmet";
-import {AppError} from "./shared/errors/app-error.ts"
+import { AppError } from "./shared/errors/app-error.ts";
 import cookie from "./plugins/cookie.ts";
 import type { FastifyRequest, FastifyReply } from "fastify";
+import { createProfileController } from "./containers/profile.container.ts";
 import { createAuthControllers } from "./containers/auth.container.ts";
+import { createMemberShipRequestControllers } from "./containers/membership-request.container.ts";
+import { ProfileRoutes } from "./routes/dashboard/profile/index.ts";
+import { AdminMemberShipRequestRoutes } from "./routes/admin/membership-request/index.ts";
+import { UserMemberShipRequestRoutes } from "./routes/dashboard/membership-request/index.ts";
 import { authRoutes } from "./routes/auth/index.ts";
-import { db } from "./db/index.ts";
-import { ProfileService } from "./services/dashboard/home/profile.service.ts";
-import { ProfileController } from "./controllers/dashboard/home/profile.controller.ts";
-import { profileRepository } from "./repository/dashboard/home/profile.repositorie.ts";
-import { GetProfile } from "./routes/dashboard/home/profile.ts";
-const ProfileRepository = new profileRepository(db)
-const profileService = new ProfileService(ProfileRepository)
-const profileController = new ProfileController(profileService)
-
 
 const server = fastify({
   logger: true,
 }).withTypeProvider<ZodTypeProvider>();
 
-server.register(fastifyHelmet)
+server.register(fastifyHelmet);
 
 server.register(fastifySwagger, {
   openapi: {
@@ -54,21 +50,17 @@ server.register(cors, {
 server.register(cookie);
 server.register(jwt);
 
-
 server.setValidatorCompiler(validatorCompiler);
 server.setSerializerCompiler(serializerCompiler);
 
-const controllers = createAuthControllers(server)
+const controllers = createAuthControllers(server);
+const memberShipRequestControllers = createMemberShipRequestControllers();
+const profileControllers = createProfileController();
 
 server.register(authRoutes, {
   prefix: "/auth",
   controllers,
-})
-
-server.register(GetProfile, {
-  prefix: "/dashboard/home",
-  controller: profileController,
-})
+});
 
 server.decorate(
   "authenticated",
@@ -93,24 +85,39 @@ server.decorate(
   },
 );
 
-server.setErrorHandler((error,request,reply)=>{
-  if(error instanceof AppError){
-    return reply.status(error.statusCode).send({message:error.message})
+server.register(AdminMemberShipRequestRoutes, {
+  prefix: "/admin",
+  controllers: memberShipRequestControllers,
+});
+
+server.register(UserMemberShipRequestRoutes, {
+  prefix: "/dashboard",
+  controllers: memberShipRequestControllers,
+});
+
+server.register(ProfileRoutes, {
+  prefix: "/dashboard/profile",
+  controllers: profileControllers,
+});
+
+server.setErrorHandler((error, request, reply) => {
+  if (error instanceof AppError) {
+    return reply.status(error.statusCode).send({ message: error.message });
   }
 
-  request.log.error(error)
+  request.log.error(error);
   const statusCode =
     error instanceof Error &&
     "statusCode" in error &&
     typeof error.statusCode === "number"
       ? error.statusCode
-      : 500
+      : 500;
   const errorMessage =
-    error instanceof Error ? error.message : "Erro interno do servidor"
+    error instanceof Error ? error.message : "Erro interno do servidor";
 
   return reply.status(statusCode).send({
     message: statusCode >= 500 ? "Erro interno do servidor" : errorMessage,
-  })
-})
+  });
+});
 
 export { server };

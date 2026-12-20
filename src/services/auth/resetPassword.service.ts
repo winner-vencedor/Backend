@@ -1,6 +1,6 @@
 import {BadRequestError} from "../../shared/errors/app-error.ts"
 import {hashPassword} from "../../utils/password.ts"
-import type {ResetPasswordInterface} from "./ports/reset-password.interface.ts"
+import type {ResetPasswordInterface} from "./ports/reset-password.repository.ts"
 import {hasToken} from "../../utils/hash-token.ts"
 
 export class ResetPasswordService{

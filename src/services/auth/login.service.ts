@@ -1,9 +1,9 @@
-import {UnauthorizedError} from "../../shared/errors/app-error.ts"
-import type { RefreshTokenRepository } from "../../repository/auth/refresh-token.repository.ts";
-import type { UserRepository } from "../../repository/auth/user.repository.ts";
+import { UnauthorizedError } from "../../shared/errors/app-error.ts";
 import { hasToken } from "../../utils/hash-token.ts";
 import { comparePassword } from "../../utils/password.ts";
 import { generateRefreshToken } from "../../utils/token.ts";
+import type { UserRepositoryInterface } from "./ports/user.repository.ts";
+import type { RefreshTokenRepositoryInterface } from "./ports/refresh-token.repository.ts";
 
 type UserRole = "USER" | "ADMIN" | "PLAYER";
 
@@ -14,13 +14,13 @@ type SignAccessToken = (
 ) => string;
 
 export class LoginService {
-	private readonly users: UserRepository;
-	private readonly refreshTokens: RefreshTokenRepository;
+	private readonly users: UserRepositoryInterface;
+	private readonly refreshTokens: RefreshTokenRepositoryInterface;
 	private readonly signAccessToken: SignAccessToken;
 
 	constructor(
-		users: UserRepository,
-		refreshTokens: RefreshTokenRepository,
+		users: UserRepositoryInterface,
+		refreshTokens: RefreshTokenRepositoryInterface,
 		signAccessToken: SignAccessToken,
 	) {
 		this.users = users;
@@ -60,6 +60,10 @@ export class LoginService {
 			expiresAt: refreshTokenExpiresAt,
 		});
 
-		return { accessToken, refreshToken: rawRefreshToken };
+		return {
+			accessToken,
+			refreshToken: rawRefreshToken,
+			role: userRecord.role,
+		};
 	}
 }

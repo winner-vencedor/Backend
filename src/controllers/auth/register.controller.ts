@@ -1,6 +1,6 @@
 import type {FastifyRequest,FastifyReply} from "fastify"
-import type {RegisterType} from "../../lib/zod/register-schema.ts"
-import {UserRegisterService} from "../../services/auth/register.service.ts"
+import type {RegisterType} from "../../lib/zod/auth/register-schema.ts"
+import type {UserRegisterService} from "../../services/auth/register.service.ts"
 
 
 export class RegisterController{
@@ -13,8 +13,7 @@ export class RegisterController{
         const data= request.body 
          await this.userService.register(data)
         
-        return reply.status(201).send({message:"usuário criado"
-        })
+        return reply.status(201).send({message:"usuário criado"})
     }
 
     

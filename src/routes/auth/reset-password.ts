@@ -11,6 +11,7 @@ export const resetPassword: FastifyPluginAsyncZod<resetPasswordRouteOptions> = a
     "/reset-password",
     {
       schema: {
+        tags:['auth'],
         body: z.object({
           token: z.string(),
           password: z

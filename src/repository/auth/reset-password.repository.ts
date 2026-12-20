@@ -1,4 +1,4 @@
-import type {ResetPasswordInterface} from "../../services/auth/ports/reset-password.interface.ts"
+import type {ResetPasswordInterface} from "../../services/auth/ports/reset-password.repository.ts"
 import {passwordResetToken} from "../../db/schema/reset-password.ts"
 import {db} from "../../db/index.ts"
 import {eq, isNull,and,gt} from "drizzle-orm"

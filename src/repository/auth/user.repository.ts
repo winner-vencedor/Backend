@@ -1,5 +1,5 @@
 import type { db } from "../../db/index.ts";
-import type {UserRepositoryInterface} from "../../services/auth/ports/user-repository.interface.ts"
+import type {UserRepositoryInterface} from "../../services/auth/ports/user.repository.ts"
 import { user } from "../../db/schema/user.ts";
 import type { UserInsertData } from "../../db/schema/user.ts";
 import { eq } from "drizzle-orm";

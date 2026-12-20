@@ -12,6 +12,7 @@ export const userRefreshToken: FastifyPluginAsyncZod<RefreshRouteOptions> =
       "/refresh",
       {
         schema: {
+          tags:['auth'],
           response: {
             200: z.object({
               message: z.string(),

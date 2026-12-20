@@ -2,7 +2,7 @@ import { user } from "../../db/schema/user.ts";
 import { eq } from "drizzle-orm";
 import { refreshToken } from "../../db/schema/refresh-token.ts";
 import { db } from "../../db/index.ts";
-import type { RefreshTokenRepositoryInterface, NewRefreshTokenData } from "../../services/auth/ports/refresh-token-repository.interface.ts";
+import type { RefreshTokenRepositoryInterface, NewRefreshTokenData } from "../../services/auth/ports/refresh-token.repository.ts";
 
 export class RefreshTokenRepository implements RefreshTokenRepositoryInterface {
   private readonly database:typeof db 

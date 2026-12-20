@@ -11,8 +11,9 @@ export const userLogout: FastifyPluginAsyncZod<LogoutRouteOptions> =
     server.post(
       "/logout",
       {
+        preHandler:server.authenticated,
         schema: {
-          tags: ["logout"],
+          tags: ["auth"],
           response: {
             200: z.object({
               message: z.string(),

@@ -11,7 +11,12 @@ const envSchema=z.object({
     SMTP_USER:z.string(),
     SMTP_PASSWORD:z.string(),
     MAIL_FROM:z.string().email(),
-    FRONTEND_URL:z.string().url()
+    FRONTEND_URL:z.string().url(),
+    ADMIN_NAME:z.string(),
+    ADMIN_EMAIL:z.string().email(),
+    ADMIN_PASSWORD:z.string(),
+    ADMIN_PHONE:z.coerce.number(),
+    ADMIN_GENDER:z.string()
 })
 
 

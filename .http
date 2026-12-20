@@ -1,0 +1,110 @@
+//auth routes
+
+POST  http://localhost:3333/auth/register
+Content-Type: application/json
+
+
+{
+    "name":"stevlio vezo",
+    "email":"winnerwr@gmail.com",
+    "gender":"MALE",
+    "password":"stelvio££££@",
+    "phone":"934434451",
+    "terms":true
+
+}
+
+###
+POST  http://localhost:3333/auth/login
+Content-Type: application/json
+
+{
+    "email":"joaoclaudionsingi@gmail.com",
+    "password":"hellow412007h",
+    "password_remember":true
+}
+
+###
+POST http://localhost:3333/auth/login
+Content-Type: application/json
+
+{
+    "email":"engraciateca@gmail.com",
+    "password":"954126694.",
+    "password_remember":true
+}
+
+###
+POST  http://localhost:3333/auth/refresh
+
+
+###
+POST  http://localhost:3333/auth/logout
+
+
+
+###
+POST  http://localhost:3333/auth/forgot-password
+Content-Type: application/json
+
+{
+    "email":"winnerwr@gmail.com"
+}
+
+###
+POST  http://localhost:3333/auth/reset-password
+Content-Type: application/json
+
+{
+    "token":"60ac697b948c402e9b4210437f1b19c2e8f1f6349f67b8eeb70df2e179add319a038408030612b823cd26ea41c92bcc4b8426c91e7787a188a6a3d31d3e4d476",
+    "password":"winner2324@£"
+}
+
+//profile routes
+
+###
+GET http://localhost:3333/dashboard/profile/get-profile
+
+
+###
+PUT http://localhost:3333/dashboard/profile/password-security
+Content-Type: application/json
+
+{
+    "password":"auzira@nhanga",
+    "newPassword":"hellow412007h@"
+}
+
+
+//Membership-request routes
+
+###
+POST http://localhost:3333/dashboard/create-membership-request
+Content-Type: application/json
+
+{
+  "position":"GOALKEEPER",
+  "height":1.72,
+  "weight":73.5,
+  "preferredFoot":"LEFT"  
+}
+
+###
+
+GET  http://localhost:3333/admin/membership-request/all
+
+###
+GET http://localhost:3333/admin/membership-request/details/1ef6e241-d985-4168-8c34-fd95416c2db5
+
+
+###
+PATCH  http://localhost:3333/admin/membership-request/review/d1ff1b91-9f2c-49c8-ab8c-e54f19fc9356
+Content-Type: application/json
+
+{
+    "status":"APPROVED"
+}
+
+###
+GET http://localhost:3333/dashboard/membership-request/status
+

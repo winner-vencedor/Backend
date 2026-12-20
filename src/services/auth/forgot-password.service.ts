@@ -1,11 +1,11 @@
 import {env} from "../../config/env.ts"
-import type {Mailer} from "./ports/mailer.interface.ts"
+import type {Mailer} from "./ports/mailer.repository.ts"
 import {generateResetPasswordEmail} from "../../infra/mail/templates/reset-password.ts"
-import type { ResetPasswordInterface} from "./ports/reset-password.interface.ts"
+import type { ResetPasswordInterface} from "./ports/reset-password.repository.ts"
 import { NotFoundError } from "../../shared/errors/app-error.ts"
 import { generateRefreshToken } from "../../utils/token.ts"
 import { hasToken } from "../../utils/hash-token.ts"
-import type{ ForgotPasswordInterface } from "./ports/forgotPassword.interface.ts"
+import type{ ForgotPasswordInterface } from "./ports/forgotPassword.repository.ts"
 
 export class ForgotPassword implements ForgotPasswordInterface{
 
